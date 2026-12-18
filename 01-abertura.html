@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Abertura · Iniciando em breve</title>
+<link rel="stylesheet" href="tema.css">
+<style>
+body { position: relative; display: flex; align-items: center; justify-content: center; }
+.cena { position: absolute; inset: 0; }
+.sol {
+  position: absolute;
+  bottom: 28%; left: 50%;
+  transform: translateX(-50%);
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #ffd27a, var(--laranja) 55%, var(--rosa) 100%);
+  box-shadow: 0 0 80px 20px rgba(255,107,53,0.55);
+  animation: piscar-sol 4s ease-in-out infinite;
+}
+.sol::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 8px, var(--bg-void) 8px 13px);
+  opacity: 0.0;
+}
+.conteudo {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+}
+.selo {
+  font-size: 15px;
+  letter-spacing: 6px;
+  opacity: 0.8;
+  margin-bottom: 14px;
+}
+h1 {
+  font-size: 56px;
+  font-weight: 900;
+}
+.contagem {
+  margin-top: 22px;
+  font-size: 22px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+.barra {
+  margin: 0 auto;
+  margin-top: 16px;
+  width: 280px;
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.15);
+  overflow: hidden;
+}
+.barra-preenche {
+  height: 100%;
+  width: 60%;
+  background: linear-gradient(90deg, var(--ciano), var(--rosa));
+  border-radius: 6px;
+  animation: pulso 2.2s ease-in-out infinite;
+}
+.particula {
+  position: absolute;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--ciano);
+  animation: flutuar 5s ease-in-out infinite;
+}
+</style>
+</head>
+<body class="fundo-sunset scanlines">
+  <div class="cena">
+    <div class="sol"></div>
+    <div class="grade-horizonte"></div>
+    <div class="particula" style="top:15%; left:12%; animation-delay:0s;"></div>
+    <div class="particula" style="top:22%; left:78%; animation-delay:1.2s;"></div>
+    <div class="particula" style="top:35%; left:50%; animation-delay:2.4s;"></div>
+    <div class="particula" style="top:10%; left:60%; animation-delay:0.6s;"></div>
+  </div>
+  <div class="conteudo">
+    <div class="selo fonte-titulo glow-ciano">LIVE</div>
+    <h1 class="fonte-titulo glow-rosa">INICIANDO EM BREVE</h1>
+    <div class="contagem" id="contagem">preparando a transmissão...</div>
+    <div class="barra"><div class="barra-preenche"></div></div>
+  </div>
+
+<script>
+// Troca a mensagem a cada poucos segundos (sem backend, só efeito visual)
+const mensagens = [
+  "preparando a transmissão...",
+  "ajustando o áudio...",
+  "conectando ao servidor...",
+  "quase lá..."
+];
+let i = 0;
+setInterval(() => {
+  i = (i + 1) % mensagens.length;
+  document.getElementById('contagem').textContent = mensagens[i];
+}, 2800);
+</script>
+</body>
+</html>

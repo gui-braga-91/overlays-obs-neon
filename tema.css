@@ -1,0 +1,98 @@
+/* ===================================================
+   TEMA "NEON NIGHT DRIVE" — overlays originais pra OBS
+   Paleta synthwave: roxo profundo + rosa neon + ciano + laranja pôr-do-sol
+   =================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+  --bg-void: #0a0514;
+  --roxo: #2d0a4e;
+  --roxo-2: #6b2fb3;
+  --rosa: #ff2e92;
+  --ciano: #00e5ff;
+  --laranja: #ff6b35;
+  --branco: #f5f0ff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  background: transparent; /* crucial: OBS Browser Source lê isso como canal alpha */
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  color: var(--branco);
+}
+
+.fonte-titulo {
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 2px;
+}
+
+/* Scanlines sutis (textura retro) */
+.scanlines::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255,255,255,0.015) 0px,
+    rgba(255,255,255,0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+/* Glow de texto neon */
+.glow-rosa     { text-shadow: 0 0 8px var(--rosa), 0 0 20px var(--rosa), 0 0 40px rgba(255,46,146,0.5); }
+.glow-ciano    { text-shadow: 0 0 8px var(--ciano), 0 0 20px var(--ciano), 0 0 40px rgba(0,229,255,0.5); }
+.glow-laranja  { text-shadow: 0 0 8px var(--laranja), 0 0 20px var(--laranja); }
+
+/* Fundo em degradê Vice-City-sunset (só usado em telas cheias, ex. abertura) */
+.fundo-sunset {
+  background: linear-gradient(180deg, var(--roxo) 0%, var(--roxo-2) 45%, var(--rosa) 75%, var(--laranja) 100%);
+}
+
+/* Grade horizonte (homenagem synthwave genérica, sem marca registrada) */
+.grade-horizonte {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 45%;
+  background-image:
+    linear-gradient(rgba(0,229,255,0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,0.35) 1px, transparent 1px);
+  background-size: 60px 40px;
+  transform: perspective(300px) rotateX(55deg);
+  transform-origin: bottom;
+  mask-image: linear-gradient(to top, black 40%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, black 40%, transparent 100%);
+  opacity: 0.7;
+}
+
+@keyframes pulso {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.75; transform: scale(1.04); }
+}
+
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes girar-lento {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes entra-baixo {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes piscar-sol {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.55; }
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Pausa · Já volto</title>
+<link rel="stylesheet" href="tema.css">
+<style>
+body { position: relative; display: flex; align-items: center; justify-content: center; }
+.cena { position: absolute; inset: 0; }
+.lua {
+  position: absolute;
+  top: 18%; left: 50%;
+  transform: translateX(-50%);
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d9c5ff, var(--roxo-2) 60%, var(--roxo) 100%);
+  box-shadow: 0 0 60px 10px rgba(107,47,179,0.6);
+  animation: flutuar 6s ease-in-out infinite;
+}
+.conteudo { position: relative; z-index: 5; text-align: center; }
+.selo { font-size: 15px; letter-spacing: 6px; opacity: 0.75; margin-bottom: 10px; }
+h1 { font-size: 48px; font-weight: 900; }
+.sub { margin-top: 14px; font-size: 18px; opacity: 0.85; }
+.icone-pausa {
+  width: 70px; height: 70px;
+  margin: 20px auto 0;
+  display: flex; gap: 14px; align-items: center; justify-content: center;
+  animation: pulso 2.4s ease-in-out infinite;
+}
+.icone-pausa span {
+  width: 16px; height: 60px;
+  background: var(--ciano);
+  border-radius: 6px;
+  box-shadow: 0 0 16px var(--ciano);
+}
+</style>
+</head>
+<body class="fundo-sunset scanlines">
+  <div class="cena">
+    <div class="lua"></div>
+    <div class="grade-horizonte"></div>
+  </div>
+  <div class="conteudo">
+    <div class="selo fonte-titulo glow-ciano">PAUSA RÁPIDA</div>
+    <h1 class="fonte-titulo glow-rosa">JÁ VOLTO</h1>
+    <div class="icone-pausa"><span></span><span></span></div>
+    <div class="sub">fica à vontade no chat, volto já já</div>
+  </div>
+</body>
+</html>

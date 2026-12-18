@@ -1,0 +1,13 @@
+# nada de dado real, segredo ou arquivo pessoal
+.env
+*.env
+credenciais/
+*.sessao_*/
+creds.json
+*.key
+*.pem
+*.pfx
+previa.png
+preview.html
+__pycache__/
+node_modules/

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Transição · Troca de cena</title>
+<link rel="stylesheet" href="tema.css">
+<style>
+body { background: transparent; overflow: hidden; }
+.faixa {
+  position: fixed;
+  top: 0; bottom: 0;
+  width: 34%;
+  background: linear-gradient(180deg, var(--roxo-2), var(--rosa));
+  box-shadow: 0 0 40px 10px rgba(255,46,146,0.5);
+}
+.f1 { left: -40%; animation: desliza1 1.1s cubic-bezier(.77,0,.18,1) forwards; }
+.f2 { left: -40%; animation: desliza2 1.1s cubic-bezier(.77,0,.18,1) 0.08s forwards; background: linear-gradient(180deg, var(--ciano), var(--roxo-2)); }
+.f3 { left: -40%; animation: desliza3 1.1s cubic-bezier(.77,0,.18,1) 0.16s forwards; background: linear-gradient(180deg, var(--laranja), var(--rosa)); }
+
+@keyframes desliza1 { 0% { left: -40%; } 45% { left: 0; } 100% { left: 110%; } }
+@keyframes desliza2 { 0% { left: -40%; } 45% { left: 0; } 100% { left: 110%; } }
+@keyframes desliza3 { 0% { left: -40%; } 45% { left: 0; } 100% { left: 110%; } }
+
+.centro {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 32px;
+  font-weight: 900;
+  opacity: 0;
+  animation: aparece-texto 1.1s ease-in-out 0.25s forwards;
+}
+@keyframes aparece-texto {
+  0% { opacity: 0; transform: translate(-50%,-50%) scale(0.8); }
+  40% { opacity: 1; transform: translate(-50%,-50%) scale(1.05); }
+  65% { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(1); }
+}
+</style>
+</head>
+<body>
+  <div class="faixa f1"></div>
+  <div class="faixa f2" style="left: 0; margin-left: -10%;"></div>
+  <div class="faixa f3" style="left: 0; margin-left: -20%;"></div>
+  <div class="centro glow-ciano">TROCANDO DE CENA</div>
+
+<script>
+// Dispara automaticamente ao carregar. No OBS, configure a transição
+// "Fonte de Cena" com essa página e duração ~1.3s.
+// Pra repetir sem recarregar manualmente, pode adicionar refresh via
+// OBS (botão direito na fonte > Atualizar origem do navegador quando a cena é ativada).
+</script>
+</body>
+</html>

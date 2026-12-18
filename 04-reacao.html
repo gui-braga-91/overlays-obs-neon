@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Reação · Banner de evento</title>
+<link rel="stylesheet" href="tema.css">
+<style>
+body { background: transparent; }
+.faixa {
+  position: fixed;
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 32px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(45,10,78,0.92), rgba(107,47,179,0.92));
+  border: 2px solid var(--ciano);
+  box-shadow: 0 0 24px rgba(0,229,255,0.45), 0 8px 24px rgba(0,0,0,0.4);
+  animation: entra-baixo 0.5s ease-out;
+}
+.pulso-ponto {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--rosa);
+  box-shadow: 0 0 10px var(--rosa);
+  animation: pulso 1.2s ease-in-out infinite;
+}
+.texto {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+</style>
+</head>
+<body>
+  <div class="faixa">
+    <div class="pulso-ponto"></div>
+    <div class="texto glow-ciano">REAGINDO AGORA</div>
+  </div>
+</body>
+</html>

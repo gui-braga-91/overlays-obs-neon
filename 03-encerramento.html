@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Encerramento · Stream finalizada</title>
+<link rel="stylesheet" href="tema.css">
+<style>
+body { position: relative; display: flex; align-items: center; justify-content: center; }
+.cena { position: absolute; inset: 0; }
+.sol {
+  position: absolute;
+  bottom: -10%; left: 50%;
+  transform: translateX(-50%);
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #ffd27a, var(--laranja) 55%, var(--roxo) 100%);
+  box-shadow: 0 0 100px 30px rgba(255,46,146,0.35);
+  opacity: 0.85;
+}
+.conteudo { position: relative; z-index: 5; text-align: center; }
+.selo { font-size: 15px; letter-spacing: 6px; opacity: 0.75; margin-bottom: 10px; }
+h1 { font-size: 50px; font-weight: 900; }
+.sub { margin-top: 16px; font-size: 18px; opacity: 0.9; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+.redes {
+  margin-top: 26px;
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+.redes span {
+  padding: 8px 18px;
+  border: 2px solid var(--ciano);
+  border-radius: 999px;
+  box-shadow: 0 0 14px rgba(0,229,255,0.3);
+}
+</style>
+</head>
+<body class="fundo-sunset scanlines">
+  <div class="cena">
+    <div class="sol"></div>
+    <div class="grade-horizonte"></div>
+  </div>
+  <div class="conteudo">
+    <div class="selo fonte-titulo glow-ciano">OBRIGADO POR ASSISTIR</div>
+    <h1 class="fonte-titulo glow-rosa">STREAM ENCERRADA</h1>
+    <div class="sub">Valeu demais por acompanhar! Segue nas redes pra não perder a próxima live.</div>
+    <div class="redes">
+      <span>📺 YouTube</span>
+      <span>📸 Instagram</span>
+    </div>
+  </div>
+</body>
+</html>
